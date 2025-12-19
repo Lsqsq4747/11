@@ -1,0 +1,82 @@
+graph TD
+    %% 定义样式
+    classDef titleStyle fill:#fff,stroke:none,font-size:18px,font-weight:bold;
+    classDef layer1 fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b; %% 数据层-浅蓝
+    classDef layer2 fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100; %% 方法层-浅橙
+    classDef layer3 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20; %% 分析层-浅绿
+    classDef layer4 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c; %% 机制层-浅紫
+    classDef layer5 fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c; %% 产出层-浅红
+    classDef coreAlgo fill:#fff,stroke:#f57c00,stroke-width:3px,stroke-dasharray: 5 5,color:#e65100; %% 核心算法高亮
+
+    %% 标题
+    Title[雅鲁藏布江中上游辫状河道演变规律及驱动因素研究技术路线图]:::titleStyle
+
+    %% 第一层：数据基础与平台构建
+    subgraph Phase1 [第一阶段：数据基础与平台构建]
+        P1_GEE[基于GEE云平台的数据处理框架]:::layer1
+        P1_Remote[多源长序列遥感数据<br>Landsat 5/7/8/9 & Sentinel-2<br>(1990-2025)]:::layer1
+        P1_Field[多源实测与再分析数据<br>水文(奴各沙/拉萨/羊村 Q&S)<br>气象(ERA5 T&P) / 冰川目录]:::layer1
+    end
+
+    %% 第二层：关键算法与地貌解译
+    subgraph Phase2 [第二阶段：关键算法与地貌解译]
+        P2_Preprocess[影像预处理<br>TOA校正 / Median合成 / 研究区裁剪<br>(马泉河/日喀则/曲水-乃东)]:::layer2
+        
+        subgraph CoreAlgorithm [核心解译技术]
+            P2_WaterAlgo[耦合水体高精度提取算法<br>Local Otsu(局部阈值) + Lowpath(拓扑修复)]:::coreAlgo
+        end
+        
+        P2_VegExtract[辅助因子反演<br>植被NDVI提取 (MVC最大值合成)]:::layer2
+    end
+
+    %% 第三层：多尺度特征量化与时空分析
+    subgraph Phase3 [第三阶段：多尺度特征量化与时空分析]
+        P3_MorphMetric[地貌形态参数高精度量化<br>辫状强度(BT3) / 河道扩张率(ER)<br>分汊数 / 心滩面积占比]:::layer3
+        P3_DriverTrend[驱动因子时序演变规律分析<br>MK趋势检验 / 滑动平均法<br>识别突变点与极端水力脉冲]:::layer3
+        P3_Spatiotemporal[辫状河道时空分布特征揭示<br>35年间形态演变 / 尺度相似性与异质性]:::layer3
+    end
+
+    %% 第四层：驱动机制解析与归因
+    subgraph Phase4 [第四阶段：驱动机制解析与归因]
+        P4_ResponseMech[水沙-植被协同响应机制<br>建立NDVI与形态参数动态回归模型<br>解析生物地貌互馈与固滩效应]:::layer4
+        P4_Attribution[定量归因与权重分析<br>交叉相关分析(滞后响应)<br>贡献率分离(气候/水文/植被权重)]:::layer4
+    end
+
+    %% 第五层：模式归纳与理论综合
+    subgraph Phase5 [第五阶段：模式归纳与理论综合]
+        P5_Pattern[演变模式归纳划分<br>引入水沙转换强度(IWSS)指标<br>划分:水沙主导型/植被控制型/人为干预型]:::layer5
+        P5_FinalGoal[最终目标: 构建高寒环境下的辫状河流演变概念模型]:::layer5
+    end
+
+    %% 连接关系
+    Title --- Phase1
+    
+    P1_Remote --> P1_GEE
+    P1_GEE --> P2_Preprocess
+    P1_Field --> P3_DriverTrend
+    
+    P2_Preprocess --> P2_WaterAlgo
+    P2_Preprocess --> P2_VegExtract
+    
+    P2_WaterAlgo --> P3_MorphMetric
+    P2_VegExtract --> P3_MorphMetric
+    P2_VegExtract --> P4_ResponseMech
+
+    P3_MorphMetric --> P3_Spatiotemporal
+    P3_MorphMetric --> P4_ResponseMech
+    P3_DriverTrend --> P4_ResponseMech
+    
+    P3_MorphMetric --> P4_Attribution
+    P3_DriverTrend --> P4_Attribution
+
+    P4_ResponseMech --> P5_Pattern
+    P4_Attribution --> P5_Pattern
+    
+    P5_Pattern --> P5_FinalGoal
+
+    %% 调整布局方向箭头
+    style Phase1 fill:none,stroke:none
+    style Phase2 fill:none,stroke:none
+    style Phase3 fill:none,stroke:none
+    style Phase4 fill:none,stroke:none
+    style Phase5 fill:none,stroke:none
